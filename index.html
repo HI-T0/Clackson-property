@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clakson Property — Nairobi Real Estate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --black: #0A0A0A;
+  --white: #FFFFFF;
+  --gray-100: #F5F5F5;
+  --gray-200: #EBEBEB;
+  --gray-400: #AAAAAA;
+  --gray-600: #666666;
+}
+body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--black); min-height: 100vh; }
+
+nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.5rem 4rem; border-bottom: 1px solid var(--gray-200);
+  position: sticky; top: 0; background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px); z-index: 200;
+}
+.nav-logo { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
+.nav-logo span { color: var(--gray-400); font-weight: 400; }
+.nav-right { display: flex; align-items: center; gap: 1.5rem; }
+.nav-right a { font-size: 13px; color: var(--gray-600); text-decoration: none; }
+.nav-right a:hover { color: var(--black); }
+.btn-black {
+  background: var(--black); color: var(--white); border: none;
+  padding: 0.55rem 1.25rem; border-radius: 6px; font-size: 13px;
+  font-family: 'Inter', sans-serif; font-weight: 500; cursor: pointer;
+  text-decoration: none; display: inline-block; transition: opacity 0.15s;
+}
+.btn-black:hover { opacity: 0.75; }
+
+.hero { padding: 6rem 4rem 4.5rem; max-width: 1300px; margin: 0 auto; }
+.eyebrow {
+  font-size: 11px; font-weight: 500; letter-spacing: 2.5px;
+  text-transform: uppercase; color: var(--gray-400); margin-bottom: 1.5rem;
+}
+.hero-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(52px, 6.5vw, 92px);
+  font-weight: 700; line-height: 1.0; letter-spacing: -2.5px;
+  color: var(--black); margin-bottom: 2.5rem; max-width: 900px;
+}
+.hero-title em { font-style: normal; color: var(--gray-400); }
+.hero-bottom {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  flex-wrap: wrap; gap: 2rem; padding-top: 2.5rem;
+  border-top: 1px solid var(--gray-200);
+}
+.hero-sub { font-size: 15px; color: var(--gray-600); max-width: 440px; line-height: 1.65; }
+.stats { display: flex; gap: 3rem; }
+.stat-n { font-family: 'Syne', sans-serif; font-size: 34px; font-weight: 700; color: var(--black); line-height: 1; }
+.stat-l { font-size: 12px; color: var(--gray-400); margin-top: 5px; }
+
+.filter-bar {
+  background: var(--white); border-top: 1px solid var(--gray-200);
+  border-bottom: 1px solid var(--gray-200);
+  padding: 1rem 4rem; display: flex; align-items: center;
+  gap: 0.6rem; flex-wrap: wrap; position: sticky; top: 65px; z-index: 100;
+}
+.search-box {
+  flex: 1; min-width: 200px; border: 1px solid var(--gray-200);
+  border-radius: 6px; padding: 0.55rem 1rem; font-size: 13px;
+  font-family: 'Inter', sans-serif; color: var(--black);
+  background: var(--gray-100); outline: none; transition: border-color 0.15s, background 0.15s;
+}
+.search-box:focus { border-color: var(--black); background: var(--white); }
+.search-box::placeholder { color: var(--gray-400); }
+.pill {
+  border: 1px solid var(--gray-200); background: var(--white);
+  padding: 0.5rem 1rem; border-radius: 6px; font-size: 13px;
+  cursor: pointer; font-family: 'Inter', sans-serif; color: var(--gray-600);
+  transition: all 0.12s; white-space: nowrap;
+}
+.pill:hover { border-color: var(--black); color: var(--black); }
+.pill.active { background: var(--black); color: var(--white); border-color: var(--black); }
+select {
+  border: 1px solid var(--gray-200); background: var(--white);
+  padding: 0.5rem 0.9rem; border-radius: 6px; font-size: 13px;
+  cursor: pointer; font-family: 'Inter', sans-serif; color: var(--gray-600); outline: none;
+  transition: border-color 0.12s;
+}
+select:focus { border-color: var(--black); color: var(--black); }
+
+.results-row {
+  max-width: 1300px; margin: 0 auto;
+  padding: 1.25rem 4rem 0.75rem;
+}
+.results-count { font-size: 13px; color: var(--gray-400); }
+
+.grid-wrap { max-width: 1300px; margin: 0 auto; padding: 0 4rem 5rem; }
+.grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1px; background: var(--gray-200);
+  border: 1px solid var(--gray-200); border-radius: 12px; overflow: hidden;
+}
+
+.card {
+  background: var(--white); padding: 1.75rem;
+  transition: background 0.12s; display: flex; flex-direction: column; min-height: 210px;
+}
+.card:hover { background: var(--gray-100); }
+.card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
+.badge {
+  font-size: 10px; font-weight: 500; letter-spacing: 1px;
+  text-transform: uppercase; padding: 4px 10px; border-radius: 4px;
+}
+.badge-rent { background: var(--gray-100); color: var(--gray-600); border: 1px solid var(--gray-200); }
+.badge-sale { background: var(--black); color: var(--white); }
+.card-area { font-size: 11px; color: var(--gray-400); text-transform: uppercase; letter-spacing: 1px; }
+.card-price {
+  font-family: 'Syne', sans-serif; font-size: 21px; font-weight: 700;
+  color: var(--black); letter-spacing: -0.5px; line-height: 1.1;
+}
+.card-price-sub { font-size: 12px; color: var(--gray-400); margin-top: 2px; margin-bottom: 0.75rem; }
+.card-title { font-size: 14px; font-weight: 500; color: var(--black); margin-bottom: 0.35rem; line-height: 1.4; }
+.card-desc {
+  font-size: 13px; color: var(--gray-600); line-height: 1.6; flex: 1;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; margin-bottom: 1.25rem;
+}
+.card-footer {
+  display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;
+  border-top: 1px solid var(--gray-200); padding-top: 1rem;
+}
+.meta-chip {
+  font-size: 11px; color: var(--gray-600);
+  background: var(--gray-100); padding: 3px 8px;
+  border-radius: 4px; border: 1px solid var(--gray-200);
+}
+
+.no-results {
+  grid-column: 1/-1; background: var(--white); padding: 5rem; text-align: center;
+}
+.no-results strong { font-family: 'Syne', sans-serif; font-size: 22px; display: block; margin-bottom: 0.5rem; }
+.no-results p { color: var(--gray-400); font-size: 14px; }
+
+footer {
+  border-top: 1px solid var(--gray-200);
+  padding: 2.5rem 4rem;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+}
+.footer-logo { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; color: var(--black); }
+.footer-meta { font-size: 12px; color: var(--gray-400); }
+
+@media (max-width: 768px) {
+  nav { padding: 1.25rem 1.5rem; }
+  .hero { padding: 3rem 1.5rem 2.5rem; }
+  .hero-title { letter-spacing: -1.5px; }
+  .filter-bar { padding: 0.75rem 1.5rem; top: 60px; }
+  .results-row { padding: 1rem 1.5rem 0.5rem; }
+  .grid-wrap { padding: 0 1.5rem 3rem; }
+  footer { padding: 1.5rem; }
+  .stats { gap: 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Clakson <span>Property</span></div>
+  <div class="nav-right">
+    <a href="tel:0713739556">0713 739 556</a>
+    <a href="tel:0713739556" class="btn-black">Call Agent</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="eyebrow">Nairobi &bull; Verified Agent &bull; Jiji.co.ke &bull; 1+ Year Active</div>
+  <h1 class="hero-title">Find your<br>next home <em>in Nairobi.</em></h1>
+  <div class="hero-bottom">
+    <p class="hero-sub">Premium apartments and houses for rent and sale across Kilimani, Lavington, Kileleshwa, Westlands and more. Call 0713 739 556.</p>
+    <div class="stats">
+      <div><div class="stat-n">150+</div><div class="stat-l">Active listings</div></div>
+      <div><div class="stat-n">8</div><div class="stat-l">Neighbourhoods</div></div>
+      <div><div class="stat-n">68</div><div class="stat-l">Followers</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="filter-bar">
+  <input class="search-box" type="text" placeholder="Search area, bedrooms, feature…" id="searchInput" oninput="filterListings()">
+  <button class="pill active" onclick="setType('all',this)">All</button>
+  <button class="pill" onclick="setType('rent',this)">For Rent</button>
+  <button class="pill" onclick="setType('sale',this)">For Sale</button>
+  <select onchange="setArea(this.value)">
+    <option value="">All Areas</option>
+    <option>Kilimani</option><option>Lavington</option><option>Kileleshwa</option>
+    <option>Dagoretti</option><option>Westlands</option><option>Langata</option>
+    <option>South B</option><option>Parklands</option><option>Kitengela</option><option>Kiambu</option>
+  </select>
+  <select onchange="setBeds(this.value)">
+    <option value="">Any bedrooms</option>
+    <option value="studio">Studio / Bedsitter</option>
+    <option value="1">1 Bedroom</option>
+    <option value="2">2 Bedrooms</option>
+    <option value="3">3 Bedrooms</option>
+    <option value="4">4+ Bedrooms</option>
+  </select>
+</div>
+
+<div class="results-row">
+  <span class="results-count" id="resultsCount">Loading…</span>
+</div>
+
+<div class="grid-wrap">
+  <div class="grid" id="listingsGrid"></div>
+</div>
+
+<footer>
+  <div class="footer-logo">Clakson Property</div>
+  <div class="footer-meta">Nairobi, Kenya &nbsp;&middot;&nbsp; 0713 739 556 &nbsp;&middot;&nbsp; Listed on Jiji.co.ke</div>
+</footer>
+
+<script>
+const listings = [
+  {type:'sale',beds:2,area:'Kilimani',price:'KSh 13,000,000',title:'2BR + Study',desc:'All bedrooms ensuite. Borehole. 134 sqm.',size:'134 sqm'},
+  {type:'sale',beds:1,area:'Lavington',price:'KSh 6,500,000',title:'1BR Lavington',desc:'Brand new 1 bedroom. Negotiable. Suitable for investment.'},
+  {type:'rent',beds:1,area:'Dagoretti',price:'KSh 10,500',title:'Bedsitter Kikuyu Road',desc:'Bedsitter to let in Kikuyu Road.'},
+  {type:'rent',beds:1,area:'Lavington',price:'KSh 55,000',title:'1BR Lavington',desc:'Without balcony 55k, with balcony 65k. Inclusive.'},
+  {type:'rent',beds:1,area:'Dagoretti',price:'KSh 16,000',title:'1BR Naivasha Road',desc:'One bedroom near Junction Mall.'},
+  {type:'rent',beds:3,area:'Kilimani',price:'KSh 110,000',title:'3BR + DSQ Kilimani',desc:'Spacious living room, closed kitchen, DSQ included.'},
+  {type:'rent',beds:2,area:'Kilimani',price:'KSh 30,000',title:'2BR Naivasha Road',desc:'Two bedroom near Junction Mall. Inclusive.'},
+  {type:'rent',beds:1,area:'Lavington',price:'KSh 35,000',title:'1BR Naivasha Road',desc:'Along Naivasha Rd, few metres from Junction Mall. 34k inclusive.'},
+  {type:'rent',beds:2,area:'Kilimani',price:'KSh 75,000',title:'2BR Kilimani Ngong Road',desc:'Master ensuite, spacious and well lit.'},
+  {type:'rent',beds:2,area:'Kilimani',price:'KSh 75,000',title:'2BR All Ensuite',desc:'All ensuite bedrooms. Guest cloakroom. Swimming pool.'},
+  {type:'rent',beds:3,area:'Lavington',price:'KSh 90,000',title:'3BR + DSQ Lavington',desc:'All en-suite, balcony, separate DSQ.'},
+  {type:'rent',beds:2,area:'Kileleshwa',price:'KSh 70,000',title:'2BR + SQ Kileleshwa',desc:'Master ensuite, ground floor, lift, borehole backup.'},
+  {type:'rent',beds:3,area:'Lavington',price:'KSh 85,000',title:'3BR Lavington',desc:'3 bedrooms (2 en-suite), spacious living room.'},
+  {type:'rent',beds:1,area:'Kilimani',price:'KSh 25,000',title:'1BR Near Junction Mall',desc:'Along Ngong Rd close to Junction Mall. Inclusive of service charge.'},
+  {type:'rent',beds:4,area:'Kileleshwa',price:'KSh 150,000',title:'4BR Townhouse',desc:'4 bedroom townhouse + DSQ. Spacious.'},
+  {type:'rent',beds:2,area:'Dagoretti',price:'KSh 35,000',title:'2BR Master Ensuite',desc:'Along Naivasha Rd close to Naivas. Spacious.'},
+  {type:'rent',beds:1,area:'Kilimani',price:'KSh 55,000',title:'1BR Kilimani',desc:'Ample parking, open kitchen fitted, high speed lifts.'},
+  {type:'rent',beds:3,area:'Kileleshwa',price:'KSh 80,000',title:'3BR Kileleshwa',desc:'Spacious, 1st floor, 2 ensuite bedrooms. 2 months deposit.'},
+  {type:'rent',beds:1,area:'Dagoretti',price:'KSh 25,000',title:'1BR Naivasha Road',desc:'Near Junction Mall. Spacious living room.'},
+  {type:'rent',beds:4,area:'Lavington',price:'KSh 165,000',title:'4BR + DSQ Lavington',desc:'All ensuite, gym, huge balcony, high speed lifts.'},
+  {type:'rent',beds:1,area:'Kileleshwa',price:'KSh 55,000',title:'1BR Kileleshwa',desc:'Spacious living room, balcony with views.'},
+  {type:'rent',beds:3,area:'Langata',price:'KSh 55,000',title:'3BR Langata',desc:'Spacious with master ensuite. Laundry area and big yard.'},
+  {type:'rent',beds:2,area:'Lavington',price:'KSh 90,000',title:'2BR Lavington',desc:'Newly built. Master ensuite, closed kitchen.'},
+  {type:'rent',beds:1,area:'South B',price:'KSh 30,000',title:'1BR South B',desc:'Balcony, water 24/7, ample parking.'},
+  {type:'rent',beds:5,area:'Parklands',price:'KSh 200,000',title:'5BR + DSQ Parklands',desc:'Fully fitted closed kitchen with oven. Luxury apartment.'},
+  {type:'rent',beds:2,area:'Kileleshwa',price:'KSh 75,000',title:'2BR Kileleshwa',desc:'Master ensuite, gym, lift, borehole. Inclusive.'},
+  {type:'rent',beds:1,area:'Dagoretti',price:'KSh 35,000',title:'1BR Ngong Road',desc:'At Racecourse. Inclusive of service charge.'},
+  {type:'rent',beds:1,area:'Kileleshwa',price:'KSh 65,000',title:'1BR Kileleshwa Premium',desc:'High speed lifts, swimming pool, gym, balcony, fitted kitchen.'},
+  {type:'rent',beds:1,area:'Lavington',price:'KSh 70,000',title:'1BR Lavington New',desc:'Brand new. Swimming pool, gym, lift, borehole.'},
+  {type:'rent',beds:3,area:'Kilimani',price:'KSh 120,000',title:'3BR + SQ Kimani Road',desc:'3 bedroom with SQ. 120k monthly.'},
+  {type:'rent',beds:2,area:'Lavington',price:'KSh 110,000',title:'2BR Lavington Luxury',desc:'Newly built. Spacious living room, balcony, semi closed kitchen.'},
+  {type:'rent',beds:2,area:'Dagoretti',price:'KSh 30,000',title:'2BR Naivasha Road',desc:'Near Equity Bank. Inclusive of service charges.'},
+  {type:'rent',beds:2,area:'Kilimani',price:'KSh 80,000',title:'2BR Kilimani',desc:'Two bedroom to let in Kilimani.'},
+  {type:'rent',beds:1,area:'Kilimani',price:'KSh 50,000',title:'1BR Kilimani',desc:'1 bedroom 50k. 2 bedroom also available.'},
+  {type:'rent',beds:0,area:'Dagoretti',price:'KSh 30,000',title:'Studio Naivasha Road',desc:'Studio near Junction Mall. 30k.'},
+  {type:'rent',beds:3,area:'Dagoretti',price:'KSh 60,000',title:'3BR Duplex Ngong Road',desc:'Three bedroom duplex at Racecourse. Inclusive.'},
+  {type:'rent',beds:1,area:'Dagoretti',price:'KSh 40,000',title:'1BR Executive',desc:'Executive apartment, very spacious. Borehole water available.'},
+  {type:'sale',beds:3,area:'Westlands',price:'KSh 21,200,000',title:'3BR Westlands Luxury',desc:'Luxury living in Westlands. 225 sqm.',size:'225 sqm'},
+  {type:'sale',beds:1,area:'Westlands',price:'KSh 5,000,000',title:'1BR Westlands',desc:'Exclusive collection of stylish apartments. 43 sqm.',size:'43 sqm'},
+  {type:'rent',beds:0,area:'Kitengela',price:'KSh 10,000',title:'Bedsitter Kitengela',desc:'New bedsitter to let. 9k and 10k options available.'},
+  {type:'sale',beds:2,area:'Kilimani',price:'KSh 8,500,000',title:'2BR Kilimani',desc:'84 sqm. Prime real estate in Kilimani.',size:'84 sqm'},
+  {type:'rent',beds:3,area:'Lavington',price:'KSh 80,000',title:'3BR + DSQ Lavington',desc:'All bedrooms en-suite, open kitchen.'},
+  {type:'rent',beds:2,area:'Kilimani',price:'KSh 42,500',title:'2BR Near Junction Mall',desc:'Off Ngong Rd close to Junction Mall. Inclusive.'},
+  {type:'rent',beds:3,area:'Kileleshwa',price:'KSh 80,000',title:'3BR Kileleshwa',desc:'Master ensuite, swimming pool, closed kitchen, balcony.'},
+  {type:'rent',beds:2,area:'Lavington',price:'KSh 75,000',title:'2BR Lavington',desc:'All ensuite, swimming pool, laundry area, high speed lifts.'},
+  {type:'rent',beds:3,area:'Kilimani',price:'KSh 85,000',title:'3BR Kilimani',desc:'Master ensuite. Few units in compound. Inclusive.'},
+  {type:'rent',beds:1,area:'Kileleshwa',price:'KSh 50,000',title:'1BR Kileleshwa Brand New',desc:'Modern 1 bedroom. Brand new.'},
+  {type:'rent',beds:2,area:'Kilimani',price:'KSh 100,000',title:'2BR Riara Road',desc:'2 bedroom Kilimani, Riara Road.'},
+  {type:'rent',beds:2,area:'Kilimani',price:'KSh 110,000',title:'2BR Kilimani Premium',desc:'Two bedroom to let in Kilimani. 110k.'},
+  {type:'rent',beds:1,area:'Kilimani',price:'KSh 25,000',title:'1BR Kilimani Budget',desc:'Along Ngong Rd at Racecourse. Inclusive of service charge.'},
+  {type:'rent',beds:2,area:'Lavington',price:'KSh 80,000',title:'2BR Lavington',desc:'Master ensuite, high speed lifts, open kitchen, ample parking.'},
+  {type:'rent',beds:1,area:'Kilimani',price:'KSh 28,000',title:'1BR Kilimani',desc:'Along Ngong Rd at Racecourse. Inclusive.'},
+  {type:'rent',beds:1,area:'Dagoretti',price:'KSh 35,000',title:'1BR Ngong Road',desc:'Close to Racecourse. Inclusive.'},
+  {type:'rent',beds:0,area:'Kilimani',price:'KSh 30,000',title:'Studio Kilimani',desc:'Studios 30k, 1BR 40k, 2BR non-ensuite 45k.'},
+  {type:'rent',beds:1,area:'Dagoretti',price:'KSh 22,000',title:'1BR Naivasha Road',desc:'Near Junction Mall. 22k.'},
+  {type:'rent',beds:1,area:'Kilimani',price:'KSh 75,000',title:'1BR Kilimani',desc:'One bedroom to let in Kilimani. 75k.'},
+  {type:'sale',beds:1,area:'Kilimani',price:'KSh 7,000,000',title:'1BR Near Yaya Centre',desc:'Modern 1 bedroom near Yaya Centre. 65 sqm.',size:'65 sqm'},
+  {type:'rent',beds:2,area:'Kilimani',price:'KSh 75,000',title:'2BR Kilimani Modern',desc:'Gym, master en-suite, balcony.'},
+  {type:'rent',beds:2,area:'Dagoretti',price:'KSh 28,000',title:'2BR Naivasha Road',desc:'Near Naivas supermarket. Inclusive.'},
+  {type:'rent',beds:2,area:'Kilimani',price:'KSh 55,000',title:'2BR Kilimani Value',desc:'Near Junction. 4th floor. Swimming pool, ample parking.'},
+  {type:'sale',beds:1,area:'Westlands',price:'KSh 7,890,000',title:'1BR Westlands Luxury',desc:'Premium one-bedroom suite off Westlands Road. 58 sqm.',size:'58 sqm'},
+  {type:'rent',beds:2,area:'Lavington',price:'KSh 120,000',title:'2BR Riverside Drive',desc:'Spacious modern 2 bedroom. Riverside.'},
+  {type:'rent',beds:3,area:'Kilimani',price:'KSh 70,000',title:'3BR Ngong Road',desc:'Off Racecourse. Closed kitchen, spacious living room.'},
+  {type:'rent',beds:1,area:'Dagoretti',price:'KSh 18,000',title:'Studio Naivasha Road',desc:'Walking distance to main road, ample parking. 18k.'},
+  {type:'sale',beds:4,area:'Kileleshwa',price:'KSh 40,000,000',title:'4BR Maisonette',desc:'4-bedroom townhouse + DSQ. Can also be rented.'},
+  {type:'rent',beds:2,area:'Kileleshwa',price:'KSh 65,000',title:'2BR Kileleshwa',desc:'Spacious living room, lift, ample parking.'},
+  {type:'rent',beds:2,area:'Kilimani',price:'KSh 95,000',title:'2BR Kilimani',desc:'Two bedroom to let in Kilimani. 95k.'},
+  {type:'rent',beds:3,area:'Kileleshwa',price:'KSh 85,000',title:'3BR + Study',desc:'2 bedrooms ensuite, ample parking, high speed lifts.'},
+  {type:'rent',beds:0,area:'Kileleshwa',price:'KSh 45,000',title:'Studio Kileleshwa',desc:'High speed lifts, gym, kids playing area. 45k.'},
+  {type:'rent',beds:2,area:'Lavington',price:'KSh 65,000',title:'2BR Lavington',desc:'Master en-suite, closed kitchen, wooden floors.'},
+  {type:'rent',beds:1,area:'Lavington',price:'KSh 65,000',title:'1BR Lavington Brand New',desc:'Brand new. Swimming pool, gym, lift, borehole.'},
+  {type:'rent',beds:3,area:'Kilimani',price:'KSh 80,000',title:'3BR Kilimani Executive',desc:'Master ensuite, spacious. 80k inclusive.'},
+  {type:'rent',beds:2,area:'Kilimani',price:'KSh 75,000',title:'2BR Kilimani',desc:'Full backup generator, ample parking, few units in compound.'},
+  {type:'rent',beds:2,area:'Kilimani',price:'KSh 65,000',title:'2BR Kilimani',desc:'Master ensuite, swimming pool, gym, lift. 65k.'},
+  {type:'rent',beds:1,area:'Lavington',price:'KSh 60,000',title:'1BR + Study Lavington',desc:'High speed lifts, open kitchen, borehole, laundry area.'},
+  {type:'rent',beds:1,area:'Kilimani',price:'KSh 55,000',title:'1BR + Study Kilimani',desc:'Master ensuite, spacious lounge.'},
+  {type:'rent',beds:1,area:'Kileleshwa',price:'KSh 65,000',title:'1BR Kileleshwa',desc:'Ample parking, high speed lifts, borehole, backup generator.'},
+  {type:'rent',beds:2,area:'Dagoretti',price:'KSh 45,000',title:'2BR Wanyee Road',desc:'Two bedroom on Naivasha road. 45k.'},
+  {type:'rent',beds:1,area:'South B',price:'KSh 23,000',title:'1BR South B',desc:'Beautiful 1 bedroom. Lift, ample parking. Inclusive.'},
+  {type:'rent',beds:2,area:'Langata',price:'KSh 50,000',title:'2BR Langata',desc:'Upper Langata, near police station.'},
+  {type:'rent',beds:4,area:'Lavington',price:'KSh 130,000',title:'4BR Riverside Riara',desc:'Cozy 4 bedroom + DSQ. 2 bedrooms ensuite.'},
+  {type:'rent',beds:2,area:'Westlands',price:'KSh 112,000',title:'2BR Westlands',desc:'Exquisite two bedrooms. Master ensuite, fitted kitchen.'},
+  {type:'rent',beds:2,area:'Kileleshwa',price:'KSh 95,000',title:'2BR Kileleshwa',desc:'Master ensuite. 95k.'},
+  {type:'rent',beds:2,area:'Lavington',price:'KSh 90,000',title:'2BR Lavington New',desc:'All ensuite, lift, gym.'},
+  {type:'rent',beds:3,area:'Kilimani',price:'KSh 110,000',title:'3BR + DSQ Riara Road',desc:'Spacious living room, closed kitchen. Riara Road.'},
+  {type:'rent',beds:1,area:'Kileleshwa',price:'KSh 55,000',title:'1BR Kileleshwa',desc:'2 months deposit. KES 55,000/month.'},
+  {type:'rent',beds:1,area:'Westlands',price:'KSh 90,000',title:'1BR Westlands 6th Floor',desc:'6th floor. 90k inclusive of service charges.'},
+  {type:'rent',beds:1,area:'Kilimani',price:'KSh 75,000',title:'1BR Heart of Kilimani',desc:'Modern 1 & 2 bedroom. 1bed 75k, 2bed 100k.'},
+  {type:'rent',beds:3,area:'Langata',price:'KSh 75,000',title:'3BR Langata Newly Built',desc:'Ground floor 65k, other floors 75k.'},
+  {type:'rent',beds:0,area:'Kileleshwa',price:'KSh 45,000',title:'Studio Kileleshwa',desc:'Monthly rent 45k inclusive of service charge.'},
+  {type:'rent',beds:2,area:'Kilimani',price:'KSh 70,000',title:'2BR Dennis Pritt Road',desc:'Master ensuite, open plan kitchen, pantry.'},
+  {type:'rent',beds:2,area:'Kilimani',price:'KSh 75,000',title:'2BR Kilimani',desc:'Master ensuite, gym, swimming pool, high speed lifts.'},
+  {type:'rent',beds:2,area:'Kilimani',price:'KSh 60,000',title:'2BR Ngong Road',desc:'Fitted kitchen, dining space, spacious rooms, high speed lifts.'},
+  {type:'sale',beds:3,area:'Kileleshwa',price:'KSh 11,500,000',title:'3BR Kileleshwa Luxury',desc:'Versailles Garden — premium apartments. 120 sqm.',size:'120 sqm'},
+  {type:'sale',beds:2,area:'Kilimani',price:'KSh 8,000,000',title:'2BR Off Ngong Road',desc:'Executive 2 bedroom near Junction Mall.'},
+  {type:'sale',beds:3,area:'Kileleshwa',price:'KSh 17,500,000',title:'3BR Kileleshwa',desc:'184 sqm. 2 en-suite. Rental value 100k/month.',size:'184 sqm'},
+  {type:'sale',beds:3,area:'Lavington',price:'KSh 15,000,000',title:'3BR + DSQ Lavington',desc:'Executive, all en-suite. High speed lifts.'},
+  {type:'rent',beds:0,area:'Dagoretti',price:'KSh 12,000',title:'Studio Gitanga Road',desc:'Newly built. Ample parking, water 24 hours.'},
+  {type:'rent',beds:2,area:'Kilimani',price:'KSh 55,000',title:'2BR Near Yaya',desc:'Studios, 1BR and 2BR with affordable rents.'},
+  {type:'rent',beds:2,area:'Kilimani',price:'KSh 55,000',title:'2BR Ngong Road Adams',desc:'Ensuite, gated community, lots of parking, kids area.'},
+  {type:'rent',beds:2,area:'Dagoretti',price:'KSh 28,000',title:'2BR Riruta',desc:'Off Naivasha Rd close to Equity bank Riruta. 28k.'},
+  {type:'rent',beds:2,area:'Kilimani',price:'KSh 65,000',title:'2BR Adams Arcade',desc:'Along Ngong Rd close to Adams Arcade. Inclusive.'},
+  {type:'rent',beds:2,area:'Kilimani',price:'KSh 30,000',title:'2BR Budget Kilimani',desc:'Along Ngong Rd close to Junction Mall. Water inclusive.'},
+  {type:'rent',beds:3,area:'Kilimani',price:'KSh 85,000',title:'3BR Kilimani',desc:'Lift, gym, kids play area, borehole. 85k.'},
+  {type:'rent',beds:1,area:'Kilimani',price:'KSh 50,000',title:'1BR Kindaruma Road',desc:'Off Kindaruma road. 1 month deposit.'},
+  {type:'rent',beds:1,area:'Kilimani',price:'KSh 60,000',title:'1BR Near Yaya Centre',desc:'60k/month inclusive. Near Yaya Centre.'},
+  {type:'rent',beds:1,area:'Dagoretti',price:'KSh 40,000',title:'1BR Near Junction Mall',desc:'Off Ngong Rd. Inclusive of service charge.'},
+  {type:'rent',beds:1,area:'Kilimani',price:'KSh 50,000',title:'1BR Kilimani',desc:'Closed kitchen, elevator/lifts. 1 month deposit.'},
+  {type:'rent',beds:1,area:'Lavington',price:'KSh 70,000',title:'1BR Lavington Ready',desc:'Newly built, ready for occupation. 70k/month.'},
+  {type:'rent',beds:3,area:'Lavington',price:'KSh 110,000',title:'3BR + DSQ Lavington',desc:'Beautifully designed 3-bedroom + DSQ.'},
+  {type:'rent',beds:1,area:'Dagoretti',price:'KSh 35,000',title:'1BR Walking to Junction',desc:'Walking distance to Junction Mall. 35k.'},
+  {type:'rent',beds:2,area:'Kileleshwa',price:'KSh 75,000',title:'2BR Kileleshwa',desc:'Available in Kileleshwa. 75k/month.'},
+  {type:'rent',beds:0,area:'Kileleshwa',price:'KSh 55,000',title:'Studio Kileleshwa Sublet',desc:'Ideal to sublet. Equipped gym, ample parking, elevators.'},
+  {type:'rent',beds:3,area:'Dagoretti',price:'KSh 65,000',title:'3BR Ngong Road',desc:'Peaceful apartment along Ngong Road.'},
+  {type:'rent',beds:2,area:'Dagoretti',price:'KSh 26,000',title:'2BR Naivasha Road Budget',desc:'Close to Junction Mall. 26,500 inclusive.'},
+  {type:'rent',beds:1,area:'Lavington',price:'KSh 65,000',title:'1BR Lavington',desc:'High speed lifts, open kitchen, full backup generator.'},
+  {type:'rent',beds:2,area:'Dagoretti',price:'KSh 55,000',title:'2BR Near ILRL',desc:'Off Waiyaki Way near ILRL Roundabout. 55k inclusive.'},
+  {type:'rent',beds:0,area:'Dagoretti',price:'KSh 15,000',title:'Studio Naivasha Road',desc:'Ample parking, high speed lift, water 24/7, CCTV, backup. 15k.'},
+  {type:'rent',beds:1,area:'Dagoretti',price:'KSh 15,500',title:'1BR Kikuyu Road',desc:'One bedroom to let in Kikuyu Road. 15,500.'},
+  {type:'rent',beds:0,area:'Dagoretti',price:'KSh 24,000',title:'Studio Riruta',desc:'Spacious premium studio along Riruta, Naivasha Road.'},
+  {type:'rent',beds:3,area:'Kiambu',price:'KSh 45,000',title:'3BR Thindigua',desc:'Along Kiambu Rd at Thindigua. 45k inclusive.'},
+  {type:'rent',beds:2,area:'South B',price:'KSh 37,000',title:'2BR South B Capital Centre',desc:'Master ensuite, serene gated community.'},
+];
+
+let activeType='all', activeArea='', activeBeds='';
+
+function setType(t,el){
+  activeType=t;
+  document.querySelectorAll('.pill').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  filterListings();
+}
+function setArea(v){activeArea=v;filterListings();}
+function setBeds(v){activeBeds=v;filterListings();}
+function isStudio(l){return l.beds===0||l.title.toLowerCase().includes('studio')||l.title.toLowerCase().includes('bedsitter');}
+
+function filterListings(){
+  const s=document.getElementById('searchInput').value.toLowerCase();
+  const filtered=listings.filter(l=>{
+    if(activeType!=='all'&&l.type!==activeType)return false;
+    if(activeArea&&l.area!==activeArea)return false;
+    if(activeBeds){
+      if(activeBeds==='studio'&&!isStudio(l))return false;
+      else if(activeBeds==='4'&&l.beds<4)return false;
+      else if(['1','2','3'].includes(activeBeds)&&l.beds!==parseInt(activeBeds))return false;
+    }
+    if(s&&!(l.area+' '+l.title+' '+l.desc).toLowerCase().includes(s))return false;
+    return true;
+  });
+  render(filtered);
+}
+
+function render(list){
+  const g=document.getElementById('listingsGrid');
+  document.getElementById('resultsCount').textContent=list.length+' listing'+(list.length!==1?'s':'')+' found';
+  if(!list.length){
+    g.innerHTML='<div class="no-results"><strong>No listings found</strong><p>Try adjusting your filters or clearing the search.</p></div>';
+    return;
+  }
+  g.innerHTML=list.map(l=>`
+    <div class="card">
+      <div class="card-top">
+        <span class="badge ${l.type==='rent'?'badge-rent':'badge-sale'}">${l.type==='rent'?'For Rent':'For Sale'}</span>
+        <span class="card-area">${l.area}</span>
+      </div>
+      <div class="card-price">${l.price}</div>
+      <div class="card-price-sub">${l.type==='rent'?'per month':'&nbsp;'}</div>
+      <div class="card-title">${l.title}</div>
+      <div class="card-desc">${l.desc}</div>
+      <div class="card-footer">
+        ${l.beds>0?`<span class="meta-chip">${l.beds} bed${l.beds!==1?'s':''}</span>`:'<span class="meta-chip">Studio</span>'}
+        ${l.size?`<span class="meta-chip">${l.size}</span>`:''}
+      </div>
+    </div>
+  `).join('');
+}
+
+filterListings();
+</script>
+</body>
+</html>
